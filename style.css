@@ -77,6 +77,8 @@ h1 {
     padding: 8px;
     font-size: 1rem;
     font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
 }
 
     .painel h3 { margin: 8px 0; }
