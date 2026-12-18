@@ -55,7 +55,7 @@ function atualizar(cartao, materia, itens) {
 
     // Media e aviso no topo
     const m = media(materia, notas);
-    cartao.querySelector(".media").textContent = materia.toFixed(2);
+    cartao.querySelector(".media").textContent = m.toFixed(2);
 
     const status = cartao.querySelector(".status");
     if (m >= MEDIA_ALVO) {
