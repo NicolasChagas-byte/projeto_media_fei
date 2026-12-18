@@ -1,6 +1,6 @@
 const lista = document.getElementById("lista");
 
-// Avaliacoes da materia + a P3, se tiver
+// Avaliações da matéria + a P3, se tiver
 function itensDe(materia) {
     const itens = expandir(materia);
     if (materia.temP3) itens.push({ id: "p3", nome: "P3 (substitutiva)" });
@@ -15,7 +15,7 @@ function criarCartao(materia) {
     const ehProva = (i) => ["p1", "p2", "p3"].includes(i.id);
     const campo = (i) => `
         <label>${i.nome}
-            <input type="number" min="0" max="0" step="0.01" data-id"${i.id}">
+        <input type="number" min="0" max="10" step="0.01" data-id="${i.id}">
         </label>`;
 
     const provas = itens.filter(ehProva).map(campo).join("");
@@ -28,8 +28,8 @@ function criarCartao(materia) {
             <span class="status"></span>
         </div>
         <div class="painel" hidden>
-            <div class="provas"${provas}</div>
-            <div class="campos"${outros}</div>
+            <div class="provas">${provas}</div>
+            <div class="campos">${outros}</div>
             <h3>Quanto falta</h3>
             <ul class="falta"></ul>
         </div>`;
@@ -46,14 +46,13 @@ function criarCartao(materia) {
 }
 
 function atualizar(cartao, materia, itens) {
-
-    //Le os campos. Vazio = nota que ainda nao saiu
+    // Lê os campos. Vazio = nota que ainda não saiu
     const notas = {};
     cartao.querySelectorAll("input").forEach((input) => {
         if (input.value !== "") notas[input.dataset.id] = Number(input.value);
     });
 
-    // Media e aviso no topo
+    // Média e aviso no topo
     const m = media(materia, notas);
     cartao.querySelector(".media").textContent = m.toFixed(2);
 
@@ -61,12 +60,12 @@ function atualizar(cartao, materia, itens) {
     if (m >= MEDIA_ALVO) {
         status.textContent = "Acima de 5 ✓";
         status.className = "status ok";
-    }else {
+    } else {
         status.textContent = "Abaixo de 5";
         status.className = "status ruim";
     }
 
-    // Quanto falta em cada avaliacao que ainda nao tem nota
+    // Quanto falta em cada avaliação que ainda não tem nota
     let html = "";
     for (const item of itens) {
         if (notas[item.id] !== undefined) continue;
@@ -77,10 +76,10 @@ function atualizar(cartao, materia, itens) {
         else texto = `precisa de ${n.toFixed(2)}`;
         html += `<li>${item.nome}: ${texto}</li>`;
     }
-    cartao.querySelector(".falta").innerHTML = 
-        html || "<li>Todas as notas já foram lançadas.</li>";
+    cartao.querySelector(".falta").innerHTML =
+    html || "<li>Todas as notas já foram lançadas.</li>";
 }
 
 for (const materia of MATERIAS) {
-    lista.appendChild(criarCartao(materia))
+    lista.appendChild(criarCartao(materia));
 }
