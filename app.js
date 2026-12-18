@@ -1,0 +1,86 @@
+const lista = document.getElementById("lista");
+
+// Avaliacoes da materia + a P3, se tiver
+function itensDe(materia) {
+    const itens = expandir(materia);
+    if (materia.temP3) itens.push({ id: "p3", nome: "P3 (substitutiva)" });
+    return itens;
+}
+
+function criarCartao(materia) {
+    const itens = itensDe(materia);
+    const cartao = document.createElement("div");
+    cartao.className = "cartao";
+
+    const ehProva = (i) => ["p1", "p2", "p3"].includes(i.id);
+    const campo = (i) => `
+        <label>${i.nome}
+            <input type="number" min="0" max="0" step="0.01" data-id"${i.id}">
+        </label>`;
+
+    const provas = itens.filter(ehProva).map(campo).join("");
+    const outros = itens.filter((i) => !ehProva(i)).map(campo).join("");
+
+    cartao.innerHTML = `
+        <div class="topo">
+            <span class="nome">${materia.nome}</span>
+            <span class="media"></span>
+            <span class="status"></span>
+        </div>
+        <div class="painel" hidden>
+            <div class="provas"${provas}</div>
+            <div class="campos"${outros}</div>
+            <h3>Quanto falta</h3>
+            <ul class="falta"></ul>
+        </div>`;
+
+    const painel = cartao.querySelector(".painel");
+    cartao.querySelector(".topo").addEventListener("click", () => {
+        painel.hidden = !painel.hidden;
+    });
+
+    cartao.addEventListener("input", () => atualizar(cartao, materia, itens));
+
+    atualizar(cartao, materia, itens);
+    return cartao;
+}
+
+function atualizar(cartao, materia, itens) {
+
+    //Le os campos. Vazio = nota que ainda nao saiu
+    const notas = {};
+    cartao.querySelectorAll("input").forEach((input) => {
+        if (input.value !== "") notas[input.dataset.id] = Number(input.value);
+    });
+
+    // Media e aviso no topo
+    const m = media(materia, notas);
+    cartao.querySelector(".media").textContent = materia.toFixed(2);
+
+    const status = cartao.querySelector(".status");
+    if (m >= MEDIA_ALVO) {
+        status.textContent = "Acima de 5 ✓";
+        status.className = "status ok";
+    }else {
+        status.textContent = "Abaixo de 5";
+        status.className = "status ruim";
+    }
+
+    // Quanto falta em cada avaliacao que ainda nao tem nota
+    let html = "";
+    for (const item of itens) {
+        if (notas[item.id] !== undefined) continue;
+        const n = notaNecessaria(materia, notas, item.id);
+        let texto;
+        if (n === null) texto = "impossível só com ela";
+        else if (n === 0) texto = "já passou, qualquer nota serve";
+        else texto = `precisa de ${n.toFixed(2)}`;
+        html += `<li>${item.nome}: ${texto}</li>`;
+    }
+    cartao.querySelector(".falta").innerHTML = 
+        html || "<li>Todas as notas já foram lançadas.</li>";
+}
+
+for (const materia of MATERIAS) {
+    lista.appendChild(criarCartao(materia))
+}
