@@ -52,6 +52,7 @@ function abrirFormulario() {
     linhas.innerHTML = "";
     adicionarLinha("P1");
     adicionarLinha("P2");
+    form.querySelector('input[name="modo"][value="ponderada"]').checked = true;
     form.dataset.modo = "ponderada";
     caixaSub.hidden = false;
     mostrarErro("");
