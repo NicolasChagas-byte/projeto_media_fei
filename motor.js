@@ -14,15 +14,19 @@ function expandir(materia){
 
 // notas é um objeto como { p1: 8.95, lb1: 7.44 }. O que nao esta lá conta como 0
 function media(materia, notas){
-    // Se a materia tiver formula propria, usa ela. Senão media ponderada.
-    const calcular =
-        materia.calcular ??
-        ((n) => {
+    // Fórmula em texto (ex: "sqrt(p1 * pj)") ou média ponderada
+    const calcular = materia.formula
+        ? (n) => {
+            const escopo = {};
+            for (const a of expandir(materia)) escopo[a.id] = n[a.id] ?? 0;
+            return Math.evaluate(materia.formula, escopo);
+        }
+        : (n) => {
             const avs = expandir(materia);
             const soma = avs.reduce((s, a) => s + a.peso * (n[a.id] ?? 0), 0);
             const pesoTotal = avs.reduce((s, a) => s + a.peso, 0);
             return soma / pesoTotal;
-        });
+        };
     
     let melhor = calcular(notas);
 
