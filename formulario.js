@@ -143,4 +143,5 @@ form.addEventListener("submit", (e) => {
     const cartao = criarCartao(materia);
     lista.appendChild(cartao);
     dlg.close();
+    cartao.scrollIntoView({ behavior: "smooth", block: "center" });
 });
