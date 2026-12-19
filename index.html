@@ -13,7 +13,62 @@
     <body>
         <img class="logo" src="logo-fei.png" alt="Logo da FEI" onerror="this.style.display='none'">
         <h1>Minhas Médias</h1>
+        <button id="btn-nova" class="btn-nova" type="button">+ Adicionar matéria</button>
         <div id="lista"></div>
+
+        <dialog id="dlg-materia">
+            <form id="form-materia" data-modo="ponderada">
+                <h2>Nova matéria</h2>
+
+                <label class="f-campo">Nome completo
+                    <input id="f-nome" type="text" placeholder="Ex.: CCM100 - Arquitetura e Organização de Computadores">
+                </label>
+
+                <label class="f-campo">Semestre
+                    <select id="f-semestre">
+                        <option>2026.1</option>
+                        <option selected>2026.2</option>
+                        <option>2027.1</option>
+                        <option>2027.2</option>
+                        <option>2028.1</option>
+                        <option>2028.2</option>
+                        <option>2029.1</option>
+                        <option>2029.2</option>
+                    </select>
+                </label>
+
+                <div class="f-opcoes">
+                    <strong>Cálculo:</strong>
+                    <label><input type="radio" name="modo" value="ponderada" checked> Média ponderada</label>
+                    <label><input type="radio" name="modo" value="formula" checked> Fórmula própria</label>
+                </div>
+
+                <h3>Avaliações</h3>
+                <p class="dica">Chame as provas de P1 e P2 (é assim que a P3 sabe o que substituir).
+                    Use "Qtd." quando o item for a média de várias atividades, por exemplo 2 laboratórios.</p>
+                <div id="linhas"></div>
+                <button type="button" id="btn-add-linha">+ avaliação</button>
+
+                <label class="f-campo so-formula">Fórmula
+                    <input id="f-formula" type="text" placeholder="Ex.: sqrt(p1 * projeto)">
+                </label>
+                <p class="dica so-formula">Nomes que você pode usar na fórmula: <strong id="ids"></strong></p>
+
+                <div class="f-opcoes">
+                    <label><input type="checkbox" id="f-p3" checked> Tem P3</label>
+                    <span id="f-sub">substitui:
+                        <label><input type="checkbox" value="p1" checked> P1</label>
+                        <label><input type="checkbox" value="p2" checked> P2</label>
+                    </span>
+                </div>
+
+                <p id="erro"></p>
+                <div class="botoes">
+                    <button type="button" id="btn-cancelar">Cancelar</button>
+                    <button type="submit">Salvar</button>
+                </div>
+            </form>
+        </dialog>
 
         <script src="https://cdn.jsdelivr.net/npm/mathjs@12/lib/browser/math.js"></script>
         <script src="materias.js"></script>
