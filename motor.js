@@ -19,7 +19,7 @@ function media(materia, notas){
         ? (n) => {
             const escopo = {};
             for (const a of expandir(materia)) escopo[a.id] = n[a.id] ?? 0;
-            return Math.evaluate(materia.formula, escopo);
+            return math.evaluate(materia.formula, escopo);
         }
         : (n) => {
             const avs = expandir(materia);
