@@ -14,20 +14,26 @@ function expandir(materia){
 
 // notas é um objeto como { p1: 8.95, lb1: 7.44 }. O que nao esta lá conta como 0
 function media(materia, notas){
-    const avs = expandir(materia);
-    const soma = (n) =>
-        avs.reduce((s, a) => s + a.peso * (n[a.id] ?? 0), 0);
-    const pesoTotal = avs.reduce((s, a) => s + a.peso, 0);
+    // Se a materia tiver formula propria, usa ela. Senão media ponderada.
+    const calcular =
+        materia.calcular ??
+        ((n) => {
+            const avs = expandir(materia);
+            const soma = avs.reduce((s, a) => s + a.peso * (n[a.id] ?? 0), 0);
+            const pesoTotal = avs.reduce((s, a) => s + a.peso, 0);
+            return soma / pesoTotal;
+        });
+    
+    let melhor = calcular(notas);
 
-    let melhor = soma(notas);
-
-    // P3 substitui P1 ou P2, oq der a maior media
+    // P3 substitui as provas listadas em "substitui" (padrao: P1 ou P2)
     if (materia.temP3 && notas.p3 != null) {
-        for (const id of ["p1", "p2"]) {
-            melhor = Math.max(melhor, soma({...notas, [id]: notas.p3}));
+        const alvos = materia.substitui ?? ["p1", "p2"];
+        for (const id of alvos) {
+            melhor = Math.max(melhor, calcular({ ...notas, [id]: notas.p3 }));
         }
     }
-    return melhor / pesoTotal;
+    return melhor;
 }
 
 // Menor nota em 'id' para chegar na media alvo.
