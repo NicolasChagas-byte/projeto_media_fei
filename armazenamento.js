@@ -1,4 +1,5 @@
 const CHAVE = "minhas-medias:notas";
+const CHAVE_MATERIAS = "minhas-medias:materias";
 
 function lerTudo() {
     try {
@@ -17,4 +18,43 @@ function salvarNotas(idMateria, notas) {
     const tudo = lerTudo();
     tudo[idMateria] = notas;
     localStorage.setItem(CHAVE, JSON.stringify(tudo));
+}
+
+// "CCP230 - Desen. de Algoritmos" vira "ccp230-desenv-de-algoritmos"
+function gerarId(nome) {
+    return nome
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function salvarMaterias(lista) {
+    localStorage.setItem(CHAVE_MATERIAS, JSON.stringify(lista));
+}
+
+// Primeira vez: copia as materias do materias.js pro armazenamento
+// e move as notas que estavam salvas pelo nome para o novo id
+function semear() {
+    const notas = lerTudo();
+    const lista = salvarMaterias.map((m) => {
+        const id = gerarID(m.nome);
+        if (notas[m.nome] && !notas[id]) {
+            notas[id] = notas[m.nome];
+            delete notas[m.nome];
+        }
+        return { ...m, id, semestre: "2026.2" };
+    });
+    localStorage.setItem(CHAVE, JSON.stringify(notas));
+    salvarMaterias(lista);
+    return lista;
+}
+
+function carregarMaterias() {
+    try {
+        const salvas = JSON.parse(localStorage.getItem(CHAVE_MATERIAS));
+        if (salvas) return salvas;
+    } catch {}
+    return semear();
 }
