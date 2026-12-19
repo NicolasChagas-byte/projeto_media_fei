@@ -140,6 +140,7 @@ form.addEventListener("submit", (e) => {
     if (formula) materia.formula = formula;
 
     adicionarMateria(materia);
-    lista.appendChild(criarCartao(materia));
-    dlg.closest();
+    const cartao = criarCartao(materia);
+    lista.appendChild(cartao);
+    dlg.close();
 });
