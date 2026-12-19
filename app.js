@@ -41,6 +41,13 @@ function criarCartao(materia) {
 
     cartao.addEventListener("input", () => atualizar(cartao, materia, itens));
 
+    const salvas = carregarNotas(materia.nome);
+    cartao.querySelectorAll("input").forEach((input) => {
+        if (salvas[input.dataset.id] !== undefined) {
+            input.value = salvas[input.dataset.id];
+        }
+    });
+
     atualizar(cartao, materia, itens);
     return cartao;
 }
@@ -52,6 +59,8 @@ function atualizar(cartao, materia, itens) {
         if (input.value !== "") notas[input.dataset.id] = Number(input.value);
     });
 
+    salvarNotas(materia.nome, notas);
+    
     // Média e aviso no topo
     const m = media(materia, notas);
     cartao.querySelector(".media").textContent = m.toFixed(2);
