@@ -38,8 +38,8 @@ function salvarMaterias(lista) {
 // e move as notas que estavam salvas pelo nome para o novo id
 function semear() {
     const notas = lerTudo();
-    const lista = salvarMaterias.map((m) => {
-        const id = gerarID(m.nome);
+    const lista = MATERIAS.map((m) => {
+        const id = gerarId(m.nome);
         if (notas[m.nome] && !notas[id]) {
             notas[id] = notas[m.nome];
             delete notas[m.nome];
