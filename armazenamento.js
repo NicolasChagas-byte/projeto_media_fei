@@ -58,3 +58,9 @@ function carregarMaterias() {
     } catch {}
     return semear();
 }
+
+function adicionarMateria(materia) {
+    const todas = carregarMaterias();
+    todas.push(materia);
+    salvarMaterias(todas);
+}
