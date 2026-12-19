@@ -5,6 +5,13 @@ body {
     font-family: system-ui, sans-serif;
 }
 
+.nome {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+}
+
 .logo {
     display: block;
     height: 90px;
