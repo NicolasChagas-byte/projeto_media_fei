@@ -26,7 +26,7 @@ const MATERIAS = [
         nome: "CCP020 - DIGITAL EXPERIENCE ULTIMATE",
         temP3: true,
         substitui: ["p1"],
-        calcular: (n) => Math.sqrt((n.p1 ?? 0) * (n.pj ?? 0)),
+        formula: "sqrt(p1 * pj)",
         avaliacoes: [
             { id: "p1", nome: "P1" },
             { id: "pj", nome: "Projeto" },
