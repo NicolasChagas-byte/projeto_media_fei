@@ -60,10 +60,10 @@ function abrirFormulario() {
 }
 
 document.getElementById("btn-nova").addEventListener("click", abrirFormulario);
-document.getElementById("btn-cancelar").addEventListener("click", () => dlg.closest());
+document.getElementById("btn-cancelar").addEventListener("click", () => dlg.close());
 document.getElementById("btn-add-linha").addEventListener("click", () => {
     adicionarLinha();
-    adicionarIds();
+    atualizarIds();
 });
 linhas.addEventListener("input", atualizarIds);
 campoP3.addEventListener("change", () => {
@@ -82,7 +82,7 @@ form.addEventListener("submit", (e) => {
     const semestre = document.getElementById("f-semestre").value;
     const modo = form.dataset.modo;
     const avaliacoes = lerAvaliacoes();
-    const ids = expandir({ avaliacoes }).mao((a) => a.id);
+    const ids = expandir({ avaliacoes }).map((a) => a.id);
 
     if (!nome) return mostrarErro("Escreva o nome da matéria.");
     const id = gerarId(nome);
