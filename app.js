@@ -47,7 +47,7 @@ function criarCartao(materia) {
     cartao.querySelector(".btn-editar").addEventListener("click", () => {
         abrirFormulario(materia);
     });
-    
+
     cartao.querySelector(".btn-excluir").addEventListener("click", () => {
         if (!confirm(`Excluir "${materia.nome}" e todas as notas dela`)) return;
         removerMateria(materia.id);
@@ -78,11 +78,11 @@ function atualizar(cartao, materia, itens) {
     
     // Média e aviso no topo
     const m = media(materia, notas);
-    cartao.querySelector(".media").textContent = m.toFixed(2);
+    cartao.querySelector(".media").textContent = formatarMedia(m);
 
     const status = cartao.querySelector(".status");
-    if (m >= MEDIA_ALVO) {
-        status.textContent = "Acima de 5 ✓";
+    if (atingiu(m)) {
+        status.textContent = "Aprovado ✓ ";
         status.className = "status ok";
     } else {
         status.textContent = "Abaixo de 5";
