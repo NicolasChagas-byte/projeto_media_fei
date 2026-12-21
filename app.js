@@ -11,6 +11,7 @@ function criarCartao(materia) {
     const itens = itensDe(materia);
     const cartao = document.createElement("div");
     cartao.className = "cartao";
+    cartao.dataset.materia = materia.id;
 
     const ehProva = (i) => ["p1", "p2", "p3"].includes(i.id);
     const campo = (i) => `
@@ -34,6 +35,7 @@ function criarCartao(materia) {
             <ul class="falta"></ul>
             <h3>Quanto falta</h3>
             <ul class="falta"></ul>
+            <button type="button" class="btn-editar">Editar matéria</button>
             <button type="button" class="btn-excluir">Excluir matéria</button>
         </div>`;
 
@@ -42,6 +44,10 @@ function criarCartao(materia) {
         painel.hidden = !painel.hidden;
     });
 
+    cartao.querySelector(".btn-editar").addEventListener("click", () => {
+        abrirFormulario(materia);
+    });
+    
     cartao.querySelector(".btn-excluir").addEventListener("click", () => {
         if (!confirm(`Excluir "${materia.nome}" e todas as notas dela`)) return;
         removerMateria(materia.id);
