@@ -140,8 +140,8 @@ document.addEventListener("visibilitychange", () => {
 function enviarMateria(m) {
     enviar(
         db.from("materias").upsert(
-            { user_id: usuarioId, id: m.id, nome: m.nomem, semestre: m.semestre, dados: m },
-            { onConflict: "user_id, id" }
+            { user_id: usuarioId, id: m.id, nome: m.nome, semestre: m.semestre, dados: m },
+            { onConflict: "user_id,id" }
         )
     );
 }
