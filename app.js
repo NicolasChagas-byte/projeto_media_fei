@@ -1,4 +1,15 @@
-const lista = document.getElementById("lista");
+const ANOS = [2026, 2027, 2028, 2029];
+
+const tela = document.getElementById("tela");
+const nav = document.getElementById("nav");
+const voltar = document.getElementById("voltar");
+const trilha = document.getElementById("trilha");
+const btnNova = document.getElementById("btn-nova");
+
+// Semestre da tela de matérias aberta agora (ex.: "2026.2"), ou null
+let semestreAtual = null;
+
+// ---------- CARTÃO DA MATÉRIA ----------
 
 // Avaliações da matéria + a P3, se tiver
 function itensDe(materia) {
@@ -16,7 +27,7 @@ function criarCartao(materia) {
     const ehProva = (i) => ["p1", "p2", "p3"].includes(i.id);
     const campo = (i) => `
         <label>${i.nome}
-        <input type="number" min="0" max="10" step="0.01" data-id="${i.id}">
+            <input type="number" min="0" max="10" step="0.01" data-id="${i.id}">
         </label>`;
 
     const provas = itens.filter(ehProva).map(campo).join("");
@@ -47,7 +58,7 @@ function criarCartao(materia) {
     });
 
     cartao.querySelector(".btn-excluir").addEventListener("click", () => {
-        if (!confirm(`Excluir "${materia.nome}" e todas as notas dela`)) return;
+        if (!confirm(`Excluir "${materia.nome}" e todas as notas dela?`)) return;
         removerMateria(materia.id);
         cartao.remove();
     });
@@ -102,6 +113,111 @@ function atualizar(cartao, materia, itens) {
     html || "<li>Todas as notas já foram lançadas.</li>";
 }
 
-for (const materia of carregarMaterias()) {
-    lista.appendChild(criarCartao(materia));
+// ---------- RESUMOS (APROVAÇÃO) ----------
+
+// Notas que faltam valem 0, então média >= 5 já é aprovação garantida
+function aprovado(materia) {
+    return atingiu(media(materia, carregarNotas(materia.id)));
 }
+
+function materiasDo(semestre) {
+    return carregarMaterias().filter((m) => m.semestre === semestre);
+}
+
+function textoResumo (materias) {
+    if (materias.length === 0) return "Nenhuma matéria";
+    const ok = materias.filter(aprovada).length;
+    return `Aprovadas: ${ok} de ${materias.length}`;
+}
+
+// ---------- TELAS ----------
+
+function renderAnos() {
+    const todas = carregarMaterias();
+    tela.innerHTML = ANOS.map((ano) => {
+        const materias = todas.filter((m) => {
+            (m.semestre ?? "").startsWith(`${ano}.`)
+        });
+        return `
+            <a class="cartao cartao-link" href="#/${ano}">
+                <div class="topo">
+                    <span class="nome">${ano}</span>
+                    <span class="resumo-txt">${textoResumo(materias)}</span>
+                </div>
+            </a>`;
+    }).join("");
+}
+
+function renderSemestres(ano) {
+    tela.innerHTML = [1, 2]
+        .map((num) => {
+            const materias = materiasDo(`${ano}.${num}`);
+            const itens = materias
+                .map(
+                    (m) => `
+                    <li>
+                        <span class="nome-materia">${m.nome}</span>
+                        ${aprovado(m) ? '<span class="check">✓</span>' : ""}
+                    </li>`
+                )
+                .join("");
+            return `
+                <a class="cartao cartao-link" href="#/${ano}/${num}">
+                    <div class="topo">
+                        <span class="nome">${ano}.${num} · ${num}º semestre</span>
+                        <span class="resumo-txt">${textoResumo(materias)}</span>
+                    </div>
+                    ${itens ? `<ul class="materias-resumo"${itens}</ul>` : ""}
+                </a>`;
+        })
+        join("");
+}
+
+function renderMaterias(semestre) {
+    tela.innerHTML = "";
+    const materias = materiasDo(semestre);
+    if (materias.length === 0) {
+        tela.innerHTML =
+            `<p class="vazio">Nenhuma matéria neste semestre ainda. Clique em "+ Adicionar matéria".</p>`;
+            return;
+    }
+    for (const materia of materias) tela.appendChild(criarCartao(materia));
+}
+
+// ---------- NAVEGAÇÃO ----------
+
+function rotear() {
+    const [ano, num] = location.hash.replace(/^#\/?/, "").split("/");
+    const anoValido = ANOS.includes(Number(ano));
+    const numValido = num === "1" || num === "2";
+
+    semestreAtual = null;
+    btnNova.hidden = true;
+
+    if (!anoValido) {
+        nav.hidden = true;
+        renderAnos();
+    } else if (!numValido) {
+        nav.hidden = false;
+        voltar.href = "#/";
+        trilha.textContent = ano;
+        renderSemestres(ano);
+    } else {
+        semestreAtual = `${ano}.${num}`;
+        nav.hidden = false;
+        voltar.href = `"#/${ano}`;
+        trilha.textContent = `${ano} › ${num}º semestre`;
+        btnNova.hidden = false;
+        renderMaterias(semestreAtual);
+    }
+    window.scrollTo(0, 0);
+}
+
+// Vai pra uma tela. Se já estiver nela, só redesenha
+function irPara(hash) {
+    if (location.hash === hash) rotear();
+    else location.hash = hash;
+}
+
+window.addEventListener("hashchange", rotear);
+rotear();
