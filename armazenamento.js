@@ -69,7 +69,7 @@ async function migrarLocalSeBancoVazio() {
     const unicas = [ ...new Map(locais.map((m) => [m.id, m])).values()];
     const base = Date.now();
 
-    const lihasMaterias = unicas.map((m, i) => ({
+    const linhasMaterias = unicas.map((m, i) => ({
         user_id: usuarioId,
         id: m.id,
         nome: m.nome,
