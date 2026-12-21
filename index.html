@@ -14,7 +14,13 @@
         <img class="logo" src="logo-fei.png" alt="Logo da FEI" onerror="this.style.display='none'">
         <h1>Minhas Médias</h1>
         <button id="btn-nova" class="btn-nova" type="button">+ Adicionar matéria</button>
-        <div id="lista"></div>
+        <nav id="nav" class="nav" hidden>
+            <a id="voltar" href="#/">← Voltar</a>
+            <span id="trilha"></span>
+        </nav>
+
+        <button id="btn-nova" class="btn-nova" type="button" hidden>+ Adicionar matéria</button>
+        <main id="tela"></main>
 
         <dialog id="dlg-materia">
             <form id="form-materia" data-modo="ponderada">
