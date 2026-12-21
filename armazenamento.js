@@ -64,3 +64,10 @@ function adicionarMateria(materia) {
     todas.push(materia);
     salvarMaterias(todas);
 }
+
+function removerMateria(id) {
+    salvarMaterias(carregarMaterias().filter((m) => m.id !== id));
+    const tudo = lerTudo();
+    delete tudo[id];
+    localStorage.setItem(CHAVE, JSON.stringify(tudo));
+}
