@@ -48,7 +48,7 @@ function atingiu(m) {
 
 // Texto da média com 2 casas. Nunca mostra "5.00" se a média ainda não chegou em 5
 function formatarMedia(m) {
-    if (!atingiu(m) && toFixed(2) === "5.00") return "4.99";
+    if (!atingiu(m) && m.toFixed(2) === "5.00") return "4.99";
     return m.toFixed(2);
 }
 
