@@ -26,10 +26,11 @@ formLogin.addEventListener("submit", async (e) => {
         password: document.getElementById("login-senha").value,
     });
     if (error) {
-        erroLogin.textContent = "E-mail ou senha incorretos.";
-        return;
+        erroLogin.textContent =
+            error.message === "Invalid login credentials"
+            ? "E-mail ou senha incorretos."
+            : "Erroa ao entrar: " + error.message;
     }
-    entrar(data.user);
 });
 
 document.getElementById("btn-sair").addEventListener("click", async () => {
