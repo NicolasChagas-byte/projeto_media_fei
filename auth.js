@@ -1,5 +1,3 @@
-const { createRef } = require("react");
-
 const telaLogin = document.getElementById("tela-login");
 const conteudo = document.getElementById("conteudo");
 const formLogin = document.getElementById("formLogin");
@@ -24,8 +22,8 @@ formLogin.addEventListener("submit", async (e) => {
     e.preventDefault();
     erroLogin.textContent = "";
     const { data, error } = await db.auth.signInWithPassword({
-        email: document.getElementById("login-email").ariaValueMax.trim(),
-        password: document.getElementById("login-senha").value(),
+        email: document.getElementById("login-email").value.trim(),
+        password: document.getElementById("login-senha").value,
     });
     if (error) {
         erroLogin.textContent = "E-mail ou senha incorretos.";
