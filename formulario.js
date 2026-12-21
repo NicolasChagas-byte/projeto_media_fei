@@ -85,6 +85,7 @@ function abrirFormulario(materia = null) {
             i.checked = alvos.includes(i.value);
         });
     } else {
+        document.getElementById("f-semestre").value = semestreAtual ?? "2026.2";
         adicionarLinha("P1");
         adicionarLinha("P2"); 
     }
@@ -190,14 +191,17 @@ form.addEventListener("submit", (e) => {
     let cartao;
     if (editandoId) {
         atualizarMateria(materia);
-        cartao = criarCartao(materia);
-        lista.querySelector(`[data-materia="${id}"]`).replaceWith(cartao);
     } else {
         adicionarMateria(materia);
-        cartao = criarCartao(materia);
-        lista.appendChild(cartao);
     }
-    
+
     dlg.close();
-    cartao.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    // Vai pro semestre da matéria (pode ser outro, se você mudou no formulário)
+    const [ano, num] = semestre.split(".");
+    irPara(`#/${ano}/${num}`);
+    setTimeout(() => {
+        const cartao = document.querySelector(`[data-materia="${id}"]`);
+        if (cartao) cartao.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 50);
 });
