@@ -16,7 +16,7 @@ function mostrarErro(msg) {
     erro.textContent = msg;
 }
 
-function adicionarLinha(nome = "", peso = "", qtd = "") {
+function adicionarLinha(nome = "", peso = "", qtd = "", id = "") {
     const div = document.createElement("div");
     div.className = "linha";
     if (id) div.dataset.id = id; // id original, mantido mesmo se o nome mudar
@@ -25,9 +25,9 @@ function adicionarLinha(nome = "", peso = "", qtd = "") {
         <input class="l-peso" type="number" min="0" max="100" step="0.1" placeholder="Peso %">
         <input class="l-qtd" type="number" min="1" step="1" placeholder="Qtd.">
         <button type="button" class="l-remover">✕</button>`;
-    div.querySelector("l-nome").value = nome;
-    div.querySelector("l-peso").value = peso;
-    div.querySelector("l-qtd").value = qtd;
+    div.querySelector(".l-nome").value = nome;
+    div.querySelector(".l-peso").value = peso;
+    div.querySelector(".l-qtd").value = qtd;
     div.querySelector(".l-remover").addEventListener("click", () => {
         div.remove();
         atualizarIds();
@@ -54,7 +54,7 @@ function atualizarIds() {
 }
 
 // Sem argumento: matéria nova. Com uma matéria: modo edição.
-function abrirFormulario() {
+function abrirFormulario(materia = null) {
     editandoId = materia ? materia.id : null;
     form.reset();
     linhas.innerHTML = "";
@@ -64,7 +64,7 @@ function abrirFormulario() {
         : "Nova matéria";
     
     const modo = materia && materia.formula ? "formula" : "ponderada";
-    form.querySelector(`input[name="modo"][value="${modo}]`).checked = true;
+    form.querySelector(`input[name="modo"][value="${modo}"]`).checked = true;
     form.dataset.modo = modo;
 
     if (materia) {
