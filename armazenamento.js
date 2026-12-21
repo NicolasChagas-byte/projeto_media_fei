@@ -71,3 +71,20 @@ function removerMateria(id) {
     delete tudo[id];
     localStorage.setItem(CHAVE, JSON.stringify(tudo));
 }
+
+function atualizarMateria(materia) {
+    salvarMaterias(
+        carregarMaterias().map((m) => (m.id === materia.id ? materia : m))
+    );
+
+    const ids = new Set(expandir(materia).map((a) => a.id));
+    if (materia.temP3) ids.add("p3");
+
+    const tudo = lerTudo();
+    const notas = tudo[materia.id] ?? {};
+    for (const chave of Object.keys(notas)) {
+        if (!ids.has(chave)) delete notas[chave];
+    }
+    tudo[materia.id] = notas;
+    localStorage.setItem(CHAVE, JSON.stringify(tudo));
+}
