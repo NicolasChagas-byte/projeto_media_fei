@@ -1,7 +1,7 @@
 const telaLogin = document.getElementById("tela-login");
 const conteudo = document.getElementById("conteudo");
-const formLogin = document.getElementById("formLogin");
-const erroLogin = document.getElementById("erroLogin");
+const formLogin = document.getElementById("form-login");
+const erroLogin = document.getElementById("erro-login");
 
 async function entrar(usuario) {
     usuarioId = usuario.id;
