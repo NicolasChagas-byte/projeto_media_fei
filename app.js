@@ -33,8 +33,6 @@ function criarCartao(materia) {
             <div class="campos">${outros}</div>
             <h3>Quanto falta</h3>
             <ul class="falta"></ul>
-            <h3>Quanto falta</h3>
-            <ul class="falta"></ul>
             <button type="button" class="btn-editar">Editar matéria</button>
             <button type="button" class="btn-excluir">Excluir matéria</button>
         </div>`;
