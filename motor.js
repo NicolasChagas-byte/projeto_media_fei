@@ -1,4 +1,5 @@
 const MEDIA_ALVO = 5;
+const TOLERANCIA = 1e-9;
 
 // Pega "Laboratorio" (quantidade 2) em Laboratorio 1 e Laboratorio 2
 function expandir(materia){
@@ -40,10 +41,21 @@ function media(materia, notas){
     return melhor;
 }
 
+// Média atingida? Ignora só o erro minúsculo de contas com decimais
+function atingiu(m) {
+    return m >= MEDIA_ALVO - TOLERANCIA;
+}
+
+// Texto da média com 2 casas. Nunca mostra "5.00" se a média ainda não chegou em 5
+function formatarMedia(m) {
+    if (!atingiu(m) && toFixed(2) === "5.00") return "4.99";
+    return m.toFixed(2);
+}
+
 // Menor nota em 'id' para chegar na media alvo.
 // Retorna 0 se já passou e null se é impossivel
 function notaNecessaria(materia, notas, id) {
-    const passa = (x) => media(materia, { ...notas, [id]: x }) >= MEDIA_ALVO;
+    const passa = (x) => atingiu(media(materia, { ...notas, [id]: x }));
 
     if (passa(0)) return 0;
     if (!passa(10)) return null;
