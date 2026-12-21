@@ -5,6 +5,8 @@ const erro = document.getElementById("erro");
 const campoP3 = document.getElementById("f-p3");
 const caixaSub = document.getElementById("f-sub");
 
+let editandoId = null; // null = cadastrando matéria nova; senão, o id da matéria sendo editada
+
 // "Projeto Final" vira "projetofinal". Esse é o nome que a fórmula usa
 function idDe(nome) {
     return gerarId(nome).replace(/-/g, "");
@@ -17,11 +19,15 @@ function mostrarErro(msg) {
 function adicionarLinha(nome = "", peso = "", qtd = "") {
     const div = document.createElement("div");
     div.className = "linha";
+    if (id) div.dataset.id = id; // id original, mantido mesmo se o nome mudar
     div.innerHTML = `
-        <input class="l-nome" placeholder="Nome (ex.: P1)" value="${nome}">
-        <input class="l-peso" type="number" min="0" max="100" step="0.1" placeholder="Peso %" value="${peso}">
-        <input class="l-qtd" type="number" min="1" step="1" placeholder="Qtd." value="${qtd}">
+        <input class="l-nome" placeholder="Nome (ex.: P1)">
+        <input class="l-peso" type="number" min="0" max="100" step="0.1" placeholder="Peso %">
+        <input class="l-qtd" type="number" min="1" step="1" placeholder="Qtd.">
         <button type="button" class="l-remover">✕</button>`;
+    div.querySelector("l-nome").value = nome;
+    div.querySelector("l-peso").value = peso;
+    div.querySelector("l-qtd").value = qtd;
     div.querySelector(".l-remover").addEventListener("click", () => {
         div.remove();
         atualizarIds();
@@ -34,7 +40,7 @@ function lerAvaliacoes() {
         const nome = l.querySelector(".l-nome").value.trim();
         const peso = l.querySelector(".l-peso").value;
         const qtd = l.querySelector(".l-qtd").value;
-        const av = { id: idDe(nome), nome };
+        const av = { id: l.dataset.id || idDe(nome), nome };
         if (peso !== "") av.peso = Number(peso) / 100;
         if (qtd !== "" && Number(qtd) > 1) av.quantidade = Number(qtd);
         return av;
@@ -47,20 +53,49 @@ function atualizarIds() {
     document.getElementById("ids").textContent = ids.join(", ") || "(nenhum ainda)";
 }
 
+// Sem argumento: matéria nova. Com uma matéria: modo edição.
 function abrirFormulario() {
+    editandoId = materia ? materia.id : null;
     form.reset();
     linhas.innerHTML = "";
-    adicionarLinha("P1");
-    adicionarLinha("P2");
-    form.querySelector('input[name="modo"][value="ponderada"]').checked = true;
-    form.dataset.modo = "ponderada";
-    caixaSub.hidden = false;
+
+    document.getElementById("titulo-form").textContent = materia
+        ? "Editar matéria"
+        : "Nova matéria";
+    
+    const modo = materia && materia.formula ? "formula" : "ponderada";
+    form.querySelector(`input[name="modo"][value="${modo}]`).checked = true;
+    form.dataset.modo = modo;
+
+    if (materia) {
+        document.getElementById("f-nome").value = materia.nome;
+        document.getElementById("f-semestre").value = materia.semestre;
+        document.getElementById("f-formula").value = materia.formula ?? "";
+        for (const a of materia.avaliacoes) {
+            adicionarLinha(
+                a.nome,
+                a.peso !== undefined ? +(a.peso * 100).toFixed(2) : "",
+                a.quantidade ?? "",
+                a.id
+            );
+        }
+        campoP3.checked = materia.temP3;
+        const alvos = materia.substitui ?? ["p1", "p2"];
+        caixaSub.querySelectorAll("input").forEach((i) => {
+            i.checked = alvos.includes(i.value);
+        });
+    } else {
+        adicionarLinha("P1");
+        adicionarLinha("P2"); 
+    }
+
+    caixaSub.hidden = !campoP3.checked;
     mostrarErro("");
     atualizarIds();
     dlg.showModal();
 }
 
-document.getElementById("btn-nova").addEventListener("click", abrirFormulario);
+document.getElementById("btn-nova").addEventListener("click", () => abrirFormulario());
 document.getElementById("btn-cancelar").addEventListener("click", () => dlg.close());
 document.getElementById("btn-add-linha").addEventListener("click", () => {
     adicionarLinha();
@@ -86,9 +121,12 @@ form.addEventListener("submit", (e) => {
     const ids = expandir({ avaliacoes }).map((a) => a.id);
 
     if (!nome) return mostrarErro("Escreva o nome da matéria.");
-    const id = gerarId(nome);
-    if (carregarMaterias().some((m) => m.id === id)) {
-        return mostrarErro("Já existe uma matéria com esse nome.")
+    if (
+        carregarMaterias().some(
+            (m) => m.id !== editandoId && gerarId(m.nome) === gerarId(nome)
+        )
+    ) {
+        return mostrarErro("Já existe uma matéria com esse nome.");
     }
     if (avaliacoes.length === 0) return mostrarErro("Adicione pelo menos uma avaliação.");
     for (const a of avaliacoes) {
@@ -135,13 +173,31 @@ form.addEventListener("submit", (e) => {
         }
     }
 
+    // Matéria nova: id vem do nome (e ganha sufixo se já estiver em uso)
+    let id = editandoId;
+    if (!id) {
+        const usados = new Set(carregarMaterias().map((m) => m.id));
+        const base = gerarId(nome);
+        id = base;
+        let n = 2;
+        while (usados.has(id)) id = `${base}-${n++}`;
+    }
+
     const materia = { id, nome, semestre, temP3, avaliacoes };
     if (temP3) materia.substitui = substitui;
     if (formula) materia.formula = formula;
 
-    adicionarMateria(materia);
-    const cartao = criarCartao(materia);
-    lista.appendChild(cartao);
+    let cartao;
+    if (editandoId) {
+        adicionarMateria(materia);
+        cartao = criarCartao(materia);
+        lista.querySelector(`[data-materia="${id}"]`).replaceWith(cartao);
+    } else {
+        adicionarMateria(materia);
+        cartao = criarCartao(materia);
+        lista.appendChild(cartao);
+    }
+    
     dlg.close();
     cartao.scrollIntoView({ behavior: "smooth", block: "center" });
 });
