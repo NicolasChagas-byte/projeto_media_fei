@@ -13,14 +13,34 @@
     <body>
         <img class="logo" src="logo-fei.png" alt="Logo da FEI" onerror="this.style.display='none'">
         <h1>Minhas Médias</h1>
-        <button id="btn-nova" class="btn-nova" type="button">+ Adicionar matéria</button>
-        <nav id="nav" class="nav" hidden>
-            <a id="voltar" href="#/">← Voltar</a>
-            <span id="trilha"></span>
-        </nav>
 
-        <button id="btn-nova" class="btn-nova" type="button" hidden>+ Adicionar matéria</button>
-        <main id="tela"></main>
+        <div id="aviso" class="aviso" hidden></div>
+
+        <section id="tela-login" hidden>
+            <form id="form-login" class="login">
+                <h2>Entrar</h2>
+                <label>E-mail
+                    <input id="login-email" type="email" autocomplete="username" required>
+                </label>
+                <label>Senha
+                    <input id="login-senha" type="password" autocomplete="current-password" required>
+                </label>
+                <p id="erro-login"></p>
+                <button type="submit">Entrar</button> 
+            </form>
+        </section>
+
+        <div id="conteudo" hidden>
+            <button id="btn-sair" class="btn-sair" type="button">Sair</button>
+
+            <nav id="nav" class="nav" hidden>
+                <a id="voltar" href="#/">← Voltar</a>
+                <span id="trilha"></span>
+            </nav>
+
+            <button id="btn-nova" class="btn-nova" type="button" hidden>+ Adicionar matéria</button>
+            <main id="tela"></main>
+        </div>
 
         <dialog id="dlg-materia">
             <form id="form-materia" data-modo="ponderada">
@@ -76,6 +96,7 @@
             </form>
         </dialog>
 
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
         <script src="https://cdn.jsdelivr.net/npm/mathjs@12/lib/browser/math.js"></script>
         <script src="materias.js"></script>
         <script src="motor.js"></script>

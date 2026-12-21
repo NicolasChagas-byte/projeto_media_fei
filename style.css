@@ -258,3 +258,56 @@ form[data-modo="formula"] .linha { grid-template-columns: 2fr 1fr auto; }
     text-align: center;
     font-family: "Poppins", sans-serif;
 }
+
+[hidden] { display: none !important; }
+
+.login {
+    max-width: 380px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.login h2 { margin: 0; }
+.login label { display: flex; flex-direction: column; font-weight: 500; font-size: 0.95rem; }
+.login input { margin-top: 6px; padding: 8px; font-size: 1rem; font-family: inherit; }
+.login button {
+    padding: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: #0b2a4a;
+    color: white;
+    cursor: pointer;
+}
+#erro-login { color: #d93025; min-height: 1.2rem; margin: 0; }
+
+.aviso {
+    max-width: 1000px;
+    margin: 0 auto 16px;
+    padding: 12px 16px;
+    background: #fdecea;
+    color: #d93025;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+}
+
+.btn-sair {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
+    font-family: "Poppins", sans-serif;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.btn-sair:hover { background: rgba(255, 255, 255, 0.12); }
