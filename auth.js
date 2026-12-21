@@ -30,7 +30,9 @@ formLogin.addEventListener("submit", async (e) => {
             error.message === "Invalid login credentials"
             ? "E-mail ou senha incorretos."
             : "Erroa ao entrar: " + error.message;
+        return;
     }
+    entrar(data.user);
 });
 
 document.getElementById("btn-sair").addEventListener("click", async () => {
