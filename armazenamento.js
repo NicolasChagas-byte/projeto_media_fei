@@ -41,7 +41,7 @@ const ordenado = (o) => JSON.stringify(o, Object.keys(o).sort());
 // ---------- CARREGAR ----------
 
 async function carregarDoBanco() {
-    const [m, n] = await Promisse.all([
+    const [m, n] = await Promise.all([
         db.from("materias").selected("dados").order("criada_em"),
         db.from("notas").selected("materias_id, notas"),
     ]);
