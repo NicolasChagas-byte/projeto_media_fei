@@ -176,3 +176,17 @@ form[data-modo="formula"] .linha { grid-template-columns: 2fr 1fr auto; }
     cursor: pointer;
 }
 .btn-excluir:hover { background: #fdecea; }
+
+.btn-editar {
+    margin-top: 16px;
+    margin-right: 10px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #0b2a4a;
+    background: white;
+    border: 1px solid #0b2a4a;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-editar { background: #e8eef5; }
