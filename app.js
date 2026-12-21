@@ -32,11 +32,20 @@ function criarCartao(materia) {
             <div class="campos">${outros}</div>
             <h3>Quanto falta</h3>
             <ul class="falta"></ul>
+            <h3>Quanto falta</h3>
+            <ul class="falta"></ul>
+            <button type="button" class="btn-excluir">Excluir matéria</button>
         </div>`;
 
     const painel = cartao.querySelector(".painel");
     cartao.querySelector(".topo").addEventListener("click", () => {
         painel.hidden = !painel.hidden;
+    });
+
+    cartao.querySelector(".btn-excluir").addEventListener("click", () => {
+        if (!confirm(`Excluir "${materia.nome}" e todas as notas dela`)) return;
+        removerMateria(materia.id);
+        cartao.remove();
     });
 
     cartao.addEventListener("input", () => atualizar(cartao, materia, itens));
