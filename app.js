@@ -116,7 +116,7 @@ function atualizar(cartao, materia, itens) {
 // ---------- RESUMOS (APROVAÇÃO) ----------
 
 // Notas que faltam valem 0, então média >= 5 já é aprovação garantida
-function aprovado(materia) {
+function aprovada(materia) {
     return atingiu(media(materia, carregarNotas(materia.id)));
 }
 
@@ -135,9 +135,9 @@ function textoResumo (materias) {
 function renderAnos() {
     const todas = carregarMaterias();
     tela.innerHTML = ANOS.map((ano) => {
-        const materias = todas.filter((m) => {
+        const materias = todas.filter((m) =>
             (m.semestre ?? "").startsWith(`${ano}.`)
-        });
+        );
         return `
             <a class="cartao cartao-link" href="#/${ano}">
                 <div class="topo">
@@ -157,7 +157,7 @@ function renderSemestres(ano) {
                     (m) => `
                     <li>
                         <span class="nome-materia">${m.nome}</span>
-                        ${aprovado(m) ? '<span class="check">✓</span>' : ""}
+                        ${aprovada(m) ? '<span class="check">✓</span>' : ""}
                     </li>`
                 )
                 .join("");
@@ -167,10 +167,10 @@ function renderSemestres(ano) {
                         <span class="nome">${ano}.${num} · ${num}º semestre</span>
                         <span class="resumo-txt">${textoResumo(materias)}</span>
                     </div>
-                    ${itens ? `<ul class="materias-resumo"${itens}</ul>` : ""}
+                    ${itens ? `<ul class="materias-resumo">${itens}</ul>` : ""}
                 </a>`;
         })
-        join("");
+        .join("");
 }
 
 function renderMaterias(semestre) {
@@ -205,7 +205,7 @@ function rotear() {
     } else {
         semestreAtual = `${ano}.${num}`;
         nav.hidden = false;
-        voltar.href = `"#/${ano}`;
+        voltar.href = `#/${ano}`;
         trilha.textContent = `${ano} › ${num}º semestre`;
         btnNova.hidden = false;
         renderMaterias(semestreAtual);
