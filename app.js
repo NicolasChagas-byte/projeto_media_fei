@@ -219,5 +219,6 @@ function irPara(hash) {
     else location.hash = hash;
 }
 
-window.addEventListener("hashchange", rotear);
-rotear();
+window.addEventListener("hashchange", () => {
+    if (usuarioId) rotear();
+});
