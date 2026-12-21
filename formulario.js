@@ -145,7 +145,7 @@ form.addEventListener("submit", (e) => {
         }
         const total = avaliacoes.reduce((s, a) => s + a.peso, 0);
         if (Math.abs(total - 1) > 0.001) {
-            return mostrarErro(`Os pesos soman ${(total * 100).toFixed(1)}. Precisam somar 100%.`)
+            return mostrarErro(`Os pesos somam ${(total * 100).toFixed(1)}%. Precisam somar 100%.`)
         }
     } else {
         avaliacoes.forEach((a) => delete a.peso);
@@ -189,7 +189,7 @@ form.addEventListener("submit", (e) => {
 
     let cartao;
     if (editandoId) {
-        adicionarMateria(materia);
+        atualizarMateria(materia);
         cartao = criarCartao(materia);
         lista.querySelector(`[data-materia="${id}"]`).replaceWith(cartao);
     } else {
