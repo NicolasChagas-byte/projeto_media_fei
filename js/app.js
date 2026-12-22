@@ -11,7 +11,7 @@ let semestreAtual = null;
 
 // Semestre contando desde o início do curso: 2026.1 = 1º
 function numeroDoSemestre (ano, num) {
-    return (Number(ano) - ANOS[0] * 2 + Number(num));
+    return (Number(ano) - ANOS[0]) * 2 + Number(num);
 }
 
 // ---------- CARTÃO DA MATÉRIA ----------
