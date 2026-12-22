@@ -9,6 +9,11 @@ const btnNova = document.getElementById("btn-nova");
 // Semestre da tela de matérias aberta agora (ex.: "2026.2"), ou null
 let semestreAtual = null;
 
+// Semestre contando desde o início do curso: 2026.1 = 1º
+function numeroDoSemestre (ano, num) {
+    return (Number(ano) - ANOS[0] * 2 + Number(num));
+}
+
 // ---------- CARTÃO DA MATÉRIA ----------
 
 // Avaliações da matéria + a P3, se tiver
@@ -164,7 +169,7 @@ function renderSemestres(ano) {
             return `
                 <a class="cartao cartao-link" href="#/${ano}/${num}">
                     <div class="topo">
-                        <span class="nome">${ano}.${num} · ${num}º semestre</span>
+                        <span class="nome">${ano}.${num} · ${numeroDoSemestre(ano, num)}º semestre</span>
                         <span class="resumo-txt">${textoResumo(materias)}</span>
                     </div>
                     ${itens ? `<ul class="materias-resumo">${itens}</ul>` : ""}
@@ -206,7 +211,7 @@ function rotear() {
         semestreAtual = `${ano}.${num}`;
         nav.hidden = false;
         voltar.href = `#/${ano}`;
-        trilha.textContent = `${ano} › ${num}º semestre`;
+        trilha.textContent = `${ano} › ${numeroDoSemestre(ano, num)}º semestre`;
         btnNova.hidden = false;
         renderMaterias(semestreAtual);
     }
